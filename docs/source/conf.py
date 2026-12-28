@@ -140,7 +140,8 @@ numfig_secnum_depth = 3
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
 html_theme = "sphinx_book_theme"
-html_static_path = []
+html_static_path = ["_static"]
+html_css_files = ["stable-docs.css"]
 html_extra_path = ["llms.txt"]
 html_sourcelink_suffix = ""
 # html_favicon =
@@ -152,6 +153,8 @@ html_sourcelink_suffix = ""
 html_theme_options = {
     "collapse_navigation": True,
     "navigation_depth": 4,
+    "repository_url": "https://github.com/galilai-group/stable-pretraining",
+    "use_repository_button": True,
 }
 
 # Separator substitution : Writing |sep| in the rst file will display a horizontal line.

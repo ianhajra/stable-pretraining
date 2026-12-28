@@ -1,0 +1,104 @@
+/* Shared visual language for the stable-* documentation sites. */
+html[data-theme="light"] {
+  --pst-color-background: #fff;
+  --pst-color-on-background: #fafafa;
+  --pst-color-surface: #fff;
+  --pst-color-on-surface: #f5f5f5;
+  --pst-color-text-base: #171717;
+  --pst-color-text-muted: #737373;
+  --pst-color-heading: #171717;
+  --pst-color-primary: #171717;
+  --pst-color-link: #171717;
+  --pst-color-link-hover: #525252;
+  --pst-color-border: #e5e5e5;
+  --pst-color-border-muted: #ededed;
+  --pst-color-inline-code: #f5f5f5;
+}
+
+html[data-theme="dark"] {
+  --pst-color-background: #090909;
+  --pst-color-on-background: #111;
+  --pst-color-surface: #111;
+  --pst-color-on-surface: #171717;
+  --pst-color-text-base: #ededed;
+  --pst-color-text-muted: #a3a3a3;
+  --pst-color-heading: #ededed;
+  --pst-color-primary: #ededed;
+  --pst-color-link: #ededed;
+  --pst-color-link-hover: #a3a3a3;
+  --pst-color-border: #303030;
+  --pst-color-border-muted: #262626;
+  --pst-color-inline-code: #1f1f1f;
+}
+
+html,
+body,
+button,
+input {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+body {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+#pst-header,
+.bd-sidebar-primary,
+.bd-sidebar-secondary,
+.bd-header-article {
+  border-color: var(--pst-color-border);
+}
+
+#pst-header {
+  border-bottom: 1px solid var(--pst-color-border);
+  box-shadow: none;
+}
+
+.bd-article h1,
+.bd-article h2,
+.bd-article h3,
+.bd-article h4 {
+  color: var(--pst-color-text-base);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.bd-article h1 {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+}
+
+.bd-article h2 {
+  border-bottom: 1px solid var(--pst-color-border);
+  padding-bottom: 0.35em;
+}
+
+.bd-links .current > a,
+.bd-links a.current,
+.bd-links a:hover {
+  color: var(--pst-color-text-base);
+}
+
+.bd-article pre,
+.bd-article .highlight,
+.bd-article .admonition,
+.bd-article table {
+  border: 1px solid var(--pst-color-border);
+  border-radius: 0.5rem;
+  box-shadow: none;
+}
+
+.bd-article code.literal {
+  border: 1px solid var(--pst-color-border);
+  border-radius: 0.25rem;
+}
+
+.bd-article .admonition.note {
+  border-color: var(--pst-color-border);
+  background: var(--pst-color-on-background);
+}
+
+.bd-article .admonition.note > .admonition-title {
+  background: var(--pst-color-on-surface);
+}
