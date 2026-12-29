@@ -156,6 +156,7 @@ def convert_rst(source: Path) -> str:
     text = source.read_text(encoding="utf-8-sig")
     if source == SOURCE / "index.rst":
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = re.sub(r"^# stable-pretraining\n", "", readme, count=1)
         def readme_link(match: re.Match[str]) -> str:
             target = match.group(1)
             if target.startswith("docs/source/") and target.endswith(".rst"):
@@ -199,7 +200,10 @@ def convert_rst(source: Path) -> str:
         r"\1../\2",
         markdown,
     )
-    return (readme + "\n\n" + markdown).strip() + "\n"
+    page = (readme + "\n\n" + markdown).strip() + "\n"
+    if source == SOURCE / "index.rst":
+        page = "---\ntitle: stable-pretraining\nsidebar_title: Home\n---\n\n" + page
+    return page
 
 
 def generate_examples() -> None:
@@ -213,15 +217,27 @@ def generate_examples() -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
         code = source.read_text(encoding="utf-8")
         description = ast.get_docstring(ast.parse(code)) or ""
+        display_title = next(
+            (line.strip() for line in description.splitlines() if line.strip()),
+            source.stem,
+        )
         if description:
             description = pypandoc.convert_text(
                 description, "gfm", format="rst"
             ).strip()
+            description = re.sub(
+                r"^# " + re.escape(display_title) + r"\n+",
+                "",
+                description,
+                count=1,
+            )
         target.write_text(
-            f"# {source.stem}\n\n{description}\n\n```python\n{code}\n```\n",
+            f"# {display_title}\n\n{description}\n\n```python\n{code}\n```\n",
             encoding="utf-8",
         )
-        links.append(f"- [{source.stem}]({relative.with_suffix('.md').as_posix()})")
+        links.append(
+            f"- [{display_title}]({relative.with_suffix('.md').as_posix()})"
+        )
     (output_dir / "index.md").write_text(
         "# Examples\n\n" + "\n".join(links) + "\n", encoding="utf-8"
     )
@@ -250,6 +266,10 @@ def main() -> None:
         methods.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / "METHODS.md", methods)
     generate_examples()
+    assets = OUTPUT / "assets"
+    assets.mkdir(parents=True, exist_ok=True)
+    for name in ("site.css", "badges.js"):
+        shutil.copy2(ROOT / "docs" / name, assets / name)
 
 
 if __name__ == "__main__":

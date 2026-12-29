@@ -50,6 +50,12 @@ not_in_nav: |
   api/methods/*.md
   examples/**/*.md
 
+extra_css:
+  - assets/site.css
+
+extra_javascript:
+  - assets/badges.js
+
 plugins:
   - search
   - mkdocstrings:
