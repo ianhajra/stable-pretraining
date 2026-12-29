@@ -185,3 +185,5 @@ stable_pretraining/_version.py
 docs/source/api/methods.rst
 docs/source/api/methods/
 docs/source/_generated/
+docs/.mkdocs/
+docs/build/

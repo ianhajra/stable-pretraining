@@ -1,0 +1,5 @@
+mkdocs>=1.6,<2
+mkdocs-shadcn>=0.12,<0.13
+mkdocstrings[python]>=0.27
+pypandoc-binary
+pymdown-extensions

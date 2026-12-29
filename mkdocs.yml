@@ -1,0 +1,73 @@
+site_name: stable-pretraining
+site_url: https://galilai-group.github.io/stable-pretraining/
+repo_url: https://github.com/galilai-group/stable-pretraining
+repo_name: galilai-group/stable-pretraining
+docs_dir: docs/.mkdocs
+site_dir: docs/build
+use_directory_urls: true
+
+theme:
+  name: shadcn
+  show_title: true
+  show_stargazers: false
+  pygments_style:
+    light: shadcn-light
+    dark: github-dark
+  topbar_sections: false
+  show_datetime: false
+
+nav:
+  - Home: index.md
+  - Guides:
+      - Quickstart: guides/quickstart.md
+      - Custom images: guides/custom_images.md
+      - Online evaluation: guides/online_evaluation.md
+      - Resume: guides/resume.md
+      - Jet: guides/jet.md
+      - Agents: guides/agents.md
+      - Cache directory: cache_dir.md
+      - CLI: cli.md
+      - TPU: tpu.md
+      - FSDP2: fsdp2.md
+  - API:
+      - Methods: api/methods.md
+      - Backbone: api/backbone.md
+      - Data: api/data.md
+      - Forward: api/forward.md
+      - Losses: api/losses.md
+      - Manager: api/manager.md
+      - Module: api/module.md
+      - Monitors: api/monitors.md
+      - Optimizers: api/optim.md
+      - Registry: api/registry.md
+      - Web: api/web.md
+  - Examples: examples/index.md
+  - Releases: releases.md
+  - Bibliography: bibliography.md
+  - Contributing: contributing.md
+
+not_in_nav: |
+  api/methods/*.md
+  examples/**/*.md
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+          options:
+            show_root_heading: true
+            show_root_full_path: false
+            show_source: false
+            docstring_style: google
+            docstring_options:
+              warn_missing_types: false
+              warn_unknown_params: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - codehilite
+  - pymdownx.superfences
